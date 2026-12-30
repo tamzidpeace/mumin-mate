@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="bn" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MuminMate</title>
+    <meta name="description" content="নামাজের সময়, কুরআন পড়া, দৈনিক আয়াত ও হাদিস, কিবলা। কোনো অ্যাকাউন্ট লাগে না।" />
+    <meta name="theme-color" content="#07201a" />
+    <link rel="icon" href="/mumin-mate/app/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/mumin-mate/app/apple-touch-icon.png" />
+    <script>
+      // The colours before the first paint, so a light screen never flashes.
+      try {
+        var s = JSON.parse(localStorage.getItem('mm.settings') || '{}');
+        var light = s.theme === 'light' || (s.theme !== 'dark' && matchMedia('(prefers-color-scheme: light)').matches);
+        document.documentElement.dataset.theme = light ? 'light' : 'dark';
+        document.documentElement.lang = s.lang === 'en' ? 'en' : 'bn';
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/mumin-mate/app/assets/index-ITi5IWrV.js"></script>
+    <link rel="stylesheet" crossorigin href="/mumin-mate/app/assets/index-DH9WwdSV.css">
+  <link rel="manifest" href="/mumin-mate/app/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <noscript>MuminMate চালাতে JavaScript লাগে। MuminMate needs JavaScript.</noscript>
+  </body>
+</html>

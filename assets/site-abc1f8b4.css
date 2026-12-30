@@ -1,0 +1,137 @@
+/* Colours and fonts of the Android app (app_theme.dart); the website uses them too. */
+@font-face { font-family: BanglaDigits; font-weight: 400; src: url('/mumin-mate/assets/BanglaDigits-Regular-bd47184c.woff2') format('woff2'); unicode-range: U+9E6-9EF; font-display: swap; }
+@font-face { font-family: BanglaDigits; font-weight: 500; src: url('/mumin-mate/assets/BanglaDigits-Medium-dc0be040.woff2') format('woff2'); unicode-range: U+9E6-9EF; font-display: swap; }
+@font-face { font-family: BanglaDigits; font-weight: 600 700; src: url('/mumin-mate/assets/BanglaDigits-SemiBold-5f5cd466.woff2') format('woff2'); unicode-range: U+9E6-9EF; font-display: swap; }
+@font-face { font-family: HindSiliguri; font-weight: 400; src: url('/mumin-mate/assets/HindSiliguri-Regular-3e5b2e8b.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: HindSiliguri; font-weight: 500; src: url('/mumin-mate/assets/HindSiliguri-Medium-57d40017.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: HindSiliguri; font-weight: 600 700; src: url('/mumin-mate/assets/HindSiliguri-SemiBold-d58c3063.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: Cormorant; font-weight: 600; src: url('/mumin-mate/assets/CormorantGaramond-SemiBold-604ed6d0.woff2') format('woff2'); unicode-range: U+0-2FF, U+2000-206F; font-display: swap; }
+@font-face { font-family: NotoSerifBengali; font-weight: 600; src: url('/mumin-mate/assets/NotoSerifBengali-SemiBold-81695a26.woff2') format('woff2'); unicode-range: U+964-965, U+980-9FF, U+200C-200D; font-display: swap; }
+@font-face { font-family: Amiri; font-weight: 400; src: url('/mumin-mate/assets/Amiri-Regular-e263404d.woff2') format('woff2'); unicode-range: U+600-6FF, U+750-77F, U+8A0-8FF, U+FB50-FDFF, U+FE70-FEFF; font-display: swap; }
+
+:root {
+  --body: BanglaDigits, HindSiliguri, system-ui, sans-serif;
+  --head: BanglaDigits, Cormorant, NotoSerifBengali, Georgia, serif;
+  --gold: #e2ba66;
+  --gold-fill: linear-gradient(135deg, #f4d890, #e2ba66 55%, #c99a45);
+  --on-gold: #17231e;
+  color-scheme: dark;
+  --bg: radial-gradient(120vmax 90vmax at 85% -5%, #1d8a6861, transparent 65%), radial-gradient(90vmax 70vmax at 5% 90%, #8a6a2c21, transparent 70%), radial-gradient(170vmax 120vmax at 54% 22%, #0f4636, #07201a 50%, #040d0b);
+  --base: #07201a;
+  --ink: #f6f1e6;
+  --soft: #b9cec4;
+  --primary: #e2ba66;
+  --card: #0c261fd9;
+  --solid: #0a1f19;
+  --line: #e2ba6640;
+  --lift: #ffffff0d;
+  --warn: #f0a35e;
+  --green: #6fe3ba;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: radial-gradient(110vmax 80vmax at 85% -5%, #f1d48c66, transparent 70%), radial-gradient(90vmax 70vmax at 5% 95%, #a9cdb633, transparent 70%), #fbf6e9;
+  --base: #fbf6e9;
+  --ink: #17302a;
+  --soft: #4f6359;
+  --primary: #0e6b4f;
+  --card: #fffcf3e6;
+  --solid: #fffcf3;
+  --line: #e3d3a8;
+  --lift: #0e6b4f0f;
+  --warn: #b4590f;
+  --green: #0e6b4f;
+}
+/* Cards that stay a night sky in the light theme too. */
+.night {
+  color-scheme: dark;
+  --ink: #f6f1e6;
+  --soft: #b9cec4;
+  --primary: #e2ba66;
+  --line: #e2ba6666;
+  --lift: #ffffff0d;
+  --warn: #f0a35e;
+  --green: #6fe3ba;
+  color: var(--ink);
+  background: linear-gradient(150deg, #14392e, #0b241d 60%, #0f2a2d);
+}
+@keyframes turn { to { rotate: 360deg; } }
+* { box-sizing: border-box; margin: 0; }
+html { background: #040d0b; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { position: relative; min-height: 100dvh; color: var(--ink); font: 400 1.09rem/1.7 var(--body); background: transparent; overflow-x: clip; overflow-wrap: break-word; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(95vmax 75vmax at 82% -4%, #1d8a6868, transparent 62%),
+    radial-gradient(80vmax 65vmax at 12% 20%, #24508c4a, transparent 66%),
+    radial-gradient(85vmax 65vmax at 8% 88%, #8a6a2c2e, transparent 68%),
+    radial-gradient(150vmax 115vmax at 54% 22%, #0f4636 0%, #07201a 48%, #040d0b 86%);
+}
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.28; text-wrap: balance; }
+h2 { font-size: clamp(1.65rem, 3.6vw, 2.3rem); color: var(--gold); }
+a { color: var(--gold); text-underline-offset: 4px; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid #f4d890; outline-offset: 3px; border-radius: 8px; }
+.soft { color: var(--soft); font-size: 1rem; }
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--gold); color: var(--on-gold); padding: 10px 18px; } .skip:focus { left: 10px; top: 10px; }
+.top, main, footer { width: min(1140px, 100%); margin: auto; padding-inline: 20px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 8px; font: 600 clamp(1.25rem, 4.6vw, 1.6rem) var(--head); text-decoration: none; white-space: nowrap; } .brand img { border-radius: 10px; }
+.top nav { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+:is(.gold, .line) { display: inline-grid; place-items: center; min-height: 52px; padding: 8px 30px; border-radius: 28px; font-weight: 600; text-decoration: none; text-align: center; }
+.gold { background: var(--gold-fill); color: var(--on-gold); } .gold:hover { filter: brightness(1.08); }
+.line { border: 1px solid #e2ba6680; } .line:hover { background: #ffffff0d; }
+.small { min-height: 40px; padding: 4px 16px; font-size: .95rem; white-space: nowrap; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.sublink { margin-top: 12px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 26px 64px; }
+.hero .words { position: relative; z-index: 2; }
+.bismillah span { display: block; font: 400 1.75rem/1.9 Amiri, serif; color: #f4d890; } .bismillah small { color: var(--soft); font-size: .95rem; }
+h1 { font-size: clamp(2.1rem, 6.4vw, 3.9rem); margin: 16px 0; }
+.lead { font-size: 1.16rem; color: #dfe8e0; max-width: 34em; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 26px; color: var(--soft); }
+.facts li::before { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 10px 3px 0; rotate: 45deg; background: var(--gold); }
+.stage { position: relative; isolation: isolate; display: flex; justify-content: center; align-items: center; min-width: 0; padding-block: 56px; }
+.stage::before { content: ''; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: min(580px, 124vw); aspect-ratio: 1; border-radius: 50%; z-index: 0; pointer-events: none; background: radial-gradient(circle, #1d8a6845 0%, #e2ba661c 42%, transparent 70%); }
+.shamsa { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: min(580px, 138vw); max-width: none; z-index: 1; opacity: .94; pointer-events: none; will-change: rotate; filter: drop-shadow(0 0 26px #e2ba662c); animation: shamsa-turn 90s linear infinite; }
+.phone { position: relative; z-index: 2; width: min(264px, 66vw); border-radius: 38px; padding: 8px; background: linear-gradient(160deg, #d9b362, #4c3a17 40%, #a5803c); box-shadow: 0 30px 70px #000c, 0 0 40px #040d0b88; }
+.phone img { border-radius: 31px; }
+@keyframes shamsa-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+.part { display: grid; gap: 26px; padding-block: 48px; }
+.part p { margin-top: 12px; max-width: 36em; }
+.part ul { margin-top: 18px; display: grid; gap: 9px; }
+.part li, .no li, .yes li { position: relative; padding-left: 26px; }
+.part li::before, .yes li::before { content: ''; position: absolute; left: 3px; top: .62em; width: 9px; height: 9px; rotate: 45deg; border: 1.5px solid var(--gold); }
+.yes li + li { margin-top: 10px; }
+/* The pointed arch of the app's cards, around the pictures. */
+.arch { width: min(330px, 84vw); margin: auto; aspect-ratio: 330 / 560; overflow: hidden; padding: 2px; background: linear-gradient(#e2ba66, #e2ba6633); clip-path: polygon(50% 0, 53% 3.4%, 58% 6.2%, 66% 8.4%, 78% 10%, 90% 11.4%, 97% 13%, 100% 15.5%, 100% 100%, 0 100%, 0 15.5%, 3% 13%, 10% 11.4%, 22% 10%, 34% 8.4%, 42% 6.2%, 47% 3.4%); }
+.arch img { width: 100%; clip-path: inherit; padding-top: 62px; background: #0f3d30; }
+.arch.screen { width: 100%; aspect-ratio: auto; clip-path: none; padding: 1px; border-radius: 20px; box-shadow: 0 24px 60px #0008; } .arch.screen img { clip-path: none; padding: 0; border-radius: 19px; }
+.plain { text-align: center; padding-block: 40px; } .plain p { max-width: 40em; margin: 12px auto 0; }
+.two { display: grid; gap: 18px; padding-block: 40px; }
+.box { border: 1px solid #e2ba6640; border-radius: 26px; padding: 28px 26px; background: linear-gradient(150deg, #14392ecc, #0b241dcc); } .box > * + * { margin-top: 14px; } .box h2 { font-size: 1.6rem; }
+.no li { margin-top: 8px; } .no li::before { content: ''; position: absolute; left: 2px; top: .78em; width: 13px; height: 2px; background: #f0a35e; }
+.install { text-align: center; padding-block: 44px 70px; } .install .cta { justify-content: center; }
+.install ol { display: grid; gap: 14px; margin: 26px 0; text-align: left; counter-reset: n; } .install li { border-top: 1px solid #e2ba6666; padding: 18px 4px; } .install h3 { font-size: 1.35rem; color: #f4d890; }
+footer { border-top: 1px solid #e2ba6633; padding-block: 38px 60px; } footer h2 { font-size: 1.4rem; }
+footer dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 18px 0; } footer dt { color: var(--soft); font-size: .95rem; } footer dd { margin: 0; }
+.lost { text-align: center; padding-block: 90px; } .lost .cta { justify-content: center; margin-bottom: 40px; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; padding-block: 36px 96px; }
+  .stage { padding-block: 72px; }
+  .stage::before { width: 700px; }
+  .shamsa { width: 700px; }
+  .phone { width: 280px; }
+  .part { grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; padding-block: 56px; } .part.flip .words { order: 2; }
+  .part:has(.screen) { grid-template-columns: .72fr 1fr; gap: 50px; }
+  .two { grid-template-columns: 1fr 1fr; } .install ol { grid-template-columns: repeat(3, 1fr); gap: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; } html { scroll-behavior: auto; } }
